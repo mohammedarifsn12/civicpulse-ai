@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment & secrets (NEVER commit these)
+.env
+.env.*
+!.env.example
+
+# AWS & SSH keys (CRITICAL)
+*.pem
+*.ppk
+*.key
+.aws/
+credentials
+*_accessKeys.csv
+
+# Node (for later frontend phase)
+node_modules/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs & temp files
+*.log
+tmp/

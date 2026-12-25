@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse AI — City Operations Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">CP</div>
+      <div>
+        <h1>CivicPulse AI</h1>
+        <p class="subtitle">City Operations &amp; Incident Management</p>
+      </div>
+    </div>
+    <div id="health-badge" class="badge badge-checking">Checking API…</div>
+  </header>
+
+  <main class="container">
+    <!-- Top Stats Row -->
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-label">Total Incidents</span>
+        <span id="stat-total" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Open</span>
+        <span id="stat-open" class="stat-value stat-open">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">High / Critical</span>
+        <span id="stat-critical" class="stat-value stat-critical">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Stored Documents</span>
+        <span id="stat-docs" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Left Column: Incidents -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Incidents <span class="source-tag">RDS PostgreSQL</span></h2>
+          <div class="filters">
+            <select id="status-filter" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option value="open">Open</option>
+              <option value="assigned">Assigned</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+            <button id="refresh-incidents" class="btn btn-secondary" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <form id="incident-form" class="form-card">
+          <h3>Report New Incident</h3>
+          <div class="form-row">
+            <input id="inc-title" type="text" placeholder="Title (e.g. Burst water main on 5th Ave)" required minlength="3" />
+          </div>
+          <div class="form-row">
+            <textarea id="inc-desc" rows="2" placeholder="Describe what happened…" required minlength="5"></textarea>
+          </div>
+          <div class="form-row form-cols">
+            <select id="inc-category" required>
+              <option value="water">Water</option>
+              <option value="traffic">Traffic</option>
+              <option value="electricity">Electricity</option>
+              <option value="road">Road</option>
+              <option value="other">Other</option>
+            </select>
+            <select id="inc-severity" required>
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+            <input id="inc-location" type="text" placeholder="Location" required minlength="2" />
+          </div>
+          <button class="btn btn-primary" type="submit">Create Incident</button>
+          <span id="incident-msg" class="inline-msg"></span>
+        </form>
+
+        <div id="incidents-list" class="list"></div>
+      </section>
+
+      <!-- Right Column: Documents -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Documents <span class="source-tag">Amazon S3</span></h2>
+          <button id="refresh-docs" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+
+        <form id="upload-form" class="form-card">
+          <h3>Direct Upload via Pre-signed URL</h3>
+          <div class="form-row form-cols-2">
+            <select id="doc-folder">
+              <option value="maintenance-reports">maintenance-reports</option>
+              <option value="inspection-reports">inspection-reports</option>
+              <option value="incident-images">incident-images</option>
+            </select>
+            <input id="doc-file" type="file" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Upload to S3</button>
+          <span id="upload-msg" class="inline-msg"></span>
+        </form>
+
+        <div id="docs-list" class="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    CivicPulse AI · Hosted on S3 + CloudFront (OAC) · Backend on EC2 · Storage on S3 · Data on RDS PostgreSQL
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

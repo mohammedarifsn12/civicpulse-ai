@@ -1,0 +1,24 @@
+[project]
+name = "civicpulse-backend"
+version = "0.1.0"
+description = "CivicPulse AI - Intelligent City Operations and Incident Management API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.6",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.4",
+    "python-dotenv>=1.0.1",
+    "boto3>=1.45.8",
+    "psycopg[binary]>=3.3.11",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
