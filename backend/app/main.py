@@ -16,6 +16,7 @@ from app.db import (
     init_db,
     list_incidents_db,
 )
+from app.events import publish_incident_event
 from app.models import (
     Incident,
     IncidentCreate,
@@ -82,7 +83,9 @@ def create_incident(payload: IncidentCreate):
         status="open",
         created_at=datetime.now(UTC),
     )
-    return create_incident_db(incident)
+    saved = create_incident_db(incident)
+    publish_incident_event(saved)
+    return saved
 
 
 @app.post("/documents/upload-url", response_model=UploadUrlResponse)
